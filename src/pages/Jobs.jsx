@@ -1,4 +1,4 @@
-import React, { useContext, useState, useMemo } from 'react';
+import React, { useContext, useState, useMemo, useEffect } from 'react';
 import { JobContext } from '../context/JobContext';
 import JobCard from '../components/JobCard';
 import Sidebar from '../components/Sidebar';
@@ -29,7 +29,8 @@ const Jobs = () => {
   const currentJobs = filteredJobs.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   // Reset page strictly if list changes
-  useMemo(() => {
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCurrentPage(1);
   }, [debouncedSearchTerm, filters]);
 
